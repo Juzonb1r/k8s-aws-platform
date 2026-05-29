@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: app
+  namespace: app
+  labels:
+    app: k8s-aws-platform
+spec:
+  type: LoadBalancer          # AWS ALB via cloud-controller-manager
+  selector:
+    app: k8s-aws-platform
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
